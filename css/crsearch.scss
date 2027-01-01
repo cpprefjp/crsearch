@@ -108,6 +108,46 @@ $cl-link-hover: #2a6496;
     }
   } // .control
 
+  > dialog.shortcuts > button,
+  > .result-wrapper > .help-content > button {
+    color: $theme-color;
+    background: $cs-bg-result-hover;
+    border: 1px solid $cs-bd-result;
+    border-radius: 3px;
+    padding: .3em .6em;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  > dialog.shortcuts {
+    max-width: min(24em, 90vw);
+    box-sizing: border-box;
+    border: 2px solid $cs-bd-result;
+    border-radius: 3px;
+    color: #444;
+    background: $cs-bg-result;
+
+    h3 {
+      margin: 0;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .5em 1em;
+    }
+
+    dt {
+      color: $theme-color;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
   > .result-wrapper {
     position: absolute;
     padding: 0;
@@ -147,6 +187,10 @@ $cl-link-hover: #2a6496;
     > .help-content {
       display: none;
       padding: 1em .5em .5em .5em;
+
+      > button {
+        margin-top: 1em;
+      }
 
       > .message {
         color: darken($theme-color, 10%);

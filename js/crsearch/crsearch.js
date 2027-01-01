@@ -55,7 +55,24 @@ export default class CRSearch {
           <div class="query"><span class="input"></span></div>
         </li>
       </ul>
+      <button type="button" aria-haspopup="dialog" aria-keyshortcuts="?">
+        Keyboard shortcuts (<kbd>?</kbd>)
+      </button>
     </div>
+  `
+
+  static _SHORTCUTS = `
+    <dialog class="shortcuts" aria-label="Keyboard shortcuts">
+      <h3>Keyboard shortcuts</h3>
+      <dl>
+        <dt><kbd>/</kbd></dt><dd>Focus search</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Select a result</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Open the selected result</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close results or help</dd>
+        <dt><kbd>?</kbd></dt><dd>Show this help outside the search field</dd>
+      </dl>
+      <button type="button">Close</button>
+    </dialog>
   `
 
   constructor(opts = {}) {
@@ -379,7 +396,7 @@ export default class CRSearch {
     }
 
     Mousetrap.bind('enter', e => {
-      if (is_self()) {
+      if (is_self() && !$(e.target).is('button')) {
         // don't!
         // e.preventDefault()
 
@@ -458,6 +475,20 @@ export default class CRSearch {
 
     const help_content = $(CRSearch._HELP)
     help_content.appendTo(result_wrapper)
+
+    const shortcuts = $(CRSearch._SHORTCUTS).insertAfter(result_wrapper)
+    // Keep search shortcuts and Firefox's quick find from taking focus.
+    shortcuts.on('keydown', e => {
+      if (e.key === '/' || e.key === '?') e.preventDefault()
+      e.stopPropagation()
+    })
+    shortcuts.find('button').on('click', () => shortcuts[0].close())
+    help_content.find('button').on('click', () => shortcuts[0].showModal())
+    Mousetrap.bind('?', e => {
+      if (this._hasFocus || e.isComposing) return
+      shortcuts[0].showModal()
+      return false
+    })
 
     const cr_info = $('<div class="crsearch-info" />')
     const cr_info_link = $('<a />')
